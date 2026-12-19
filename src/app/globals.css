@@ -1,26 +1,77 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Hover only on devices with a real pointer (avoids sticky hover on touch). */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .keycap {
+    --lip-depth: 5px;
+    box-shadow: 0 var(--lip-depth) 0 0 var(--lip);
+    margin-bottom: 6px; /* reserve lip space so rows don't collide */
+  }
+
+  .keycap-pressable {
+    cursor: default;
+    transition:
+      transform var(--duration-press) var(--ease-out),
+      box-shadow var(--duration-press) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .keycap-pressable:hover {
+      --lip-depth: 3px;
+      transform: translateY(2px);
+    }
+  }
+
+  .keycap-pressable:active {
+    --lip-depth: 1px;
+    transform: translateY(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .keycap-pressable {
+      transition: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: calc(var(--spacing-nav) + 1rem);
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: #cde4ff;
+    color: var(--color-heading);
+  }
+
+  /* Hide native cursor on desktop fine pointers where CustomCursor takes over */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-cursor],
+    [data-cursor] * {
+      cursor: none !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }

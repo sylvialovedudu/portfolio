@@ -1,69 +1,58 @@
-import Image from "next/image";
+import { Heading, Text } from "@/components/ui/typography";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { HeroEnter } from "@/components/home/hero-enter";
+import { KeyboardHero } from "@/components/home/keyboard-hero";
+import { VennDiagram } from "@/components/home/venn-diagram";
+import { CustomCursor } from "@/components/home/custom-cursor";
+import { SelectedWorkShowcase } from "@/components/home/selected-work-showcase";
+import { selectedProjects } from "@/content/projects";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <CustomCursor />
+
+      {/* Hero */}
+      <section className="container-content flex flex-col items-center pt-12 pb-8 text-center md:pt-16">
+        <HeroEnter delay={0.04}>
+          <Text size="body-sm" tone="body">
+            Hi! I&apos;m Sylvia Leung
+          </Text>
+        </HeroEnter>
+        <HeroEnter delay={0.1}>
+          <Heading level="display" className="mt-4 max-w-[40rem]">
+            I design products that feel simple, even when they are not.
+          </Heading>
+        </HeroEnter>
+        <HeroEnter delay={0.16}>
+          <Text size="body-sm" className="mt-4 max-w-[36rem]">
+            Currently designing a complex B2B finance platform and playing with AI
+          </Text>
+        </HeroEnter>
+        <HeroEnter delay={0.22}>
+          <Text size="caption" className="mt-5">
+            Click or tap an item to explore
+          </Text>
+        </HeroEnter>
+
+        <HeroEnter delay={0.18} className="w-full">
+          <KeyboardHero />
+        </HeroEnter>
+      </section>
+
+      {/* My Design Practice */}
+      <Section id="design-practice">
+        <SectionHeader
+          title="My Design Practice"
+          subtitle="Great design is a balancing act. Here’s how I connect empathy, strategy, and systems to craft thoughtful products."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <VennDiagram />
+      </Section>
+
+      {/* My Selected Work — pinned Marimba-style split showcase */}
+      <section id="selected-work" className="scroll-mt-0 pb-(--section-gap)">
+        <SelectedWorkShowcase title="My Selected Work" projects={selectedProjects} />
+      </section>
+    </>
   );
 }

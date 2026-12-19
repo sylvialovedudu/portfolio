@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Sylvia Leung Portfolio — Design Tokens
+   Source: audit of https://sylvialeung.framer.website (Dec 2026)
+
+   Three layers:
+   1. Primitives  (raw palette)            → --sl-*
+   2. Semantic    (what a color is FOR)     → --color-*, exposed to Tailwind
+   3. Responsive  (type scale per breakpoint) → --type-*
+   ========================================================================== */
+
+@theme {
+  /* ---------- Reset Tailwind's default palette: only our tokens exist ---------- */
+  --color-*: initial;
+
+  /* ---------- 1. Primitives ---------- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+  /* Warm paper neutrals */
+  --color-paper-50: #f8f7f7;
+  --color-paper-100: #f3f1ee; /* page */
+  --color-paper-200: #ebe9e6; /* card */
+  --color-paper-300: #e1ded9; /* card hover / pressed */
+
+  /* Ink (cool gray) */
+  --color-ink-900: #111827;
+  --color-ink-800: #1f2937; /* headings */
+  --color-ink-700: #374151;
+  --color-ink-600: #4b5563; /* body */
+  --color-ink-500: #6b7280;
+  --color-ink-400: #7a8c93; /* muted / link hover */
+  --color-ink-300: #9ca3af;
+  --color-ink-200: #d1d5db;
+  --color-ink-100: #e5e7eb;
+
+  /* Keycap accents (used across hero keyboard, footer, Venn, icons) */
+  --color-coral: #ff4b53;
+  --color-orange: #ff8839;
+  --color-yellow: #edc41a;
+  --color-blue: #65b9ff;
+  --color-purple: #a38bff;
+  --color-green: #29cc6a;
+  --color-coral-tint: #fcebef;
+  --color-purple-tint: #f4edff;
+  --color-orange-tint: #fdeee3;
+  --color-blue-tint: #e8f3fd;
+
+  /* ---------- 2. Semantic ---------- */
+  --color-bg: var(--color-paper-100);
+  --color-surface: var(--color-paper-200);
+  --color-surface-hover: var(--color-paper-300);
+  --color-surface-raised: var(--color-white);
+  --color-heading: var(--color-ink-800);
+  --color-body: var(--color-ink-600);
+  --color-muted: var(--color-ink-400);
+  --color-subtle: var(--color-ink-300);
+  --color-border: var(--color-ink-100);
+  --color-border-strong: var(--color-ink-200);
+  --color-keycap-edge: #4a4a4a;
+  --color-focus: var(--color-blue);
+
+  /* ---------- Typography ---------- */
+  --font-serif: var(--font-caslon), "Libre Caslon Text", Georgia, serif;
+  --font-sans: var(--font-public-sans), "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------- Breakpoints (Mobile < 768px, iPad 768–1279px, Desktop/Laptop >= 1280px) ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem; /* 768px  iPad / tablet */
+  --breakpoint-lg: 80rem; /* 1280px desktop / laptop */
+
+  /* ---------- Layout ---------- */
+  --container-content: 67.5rem; /* 1080px */
+  --container-wide: 87.5rem; /* 1400px gallery */
+  --container-bleed: 90rem; /* 1440px showcase */
+  --container-prose: 45rem; /* 720px reading width */
+
+  /* ---------- Spacing (4px base; Tailwind's --spacing drives p-*, gap-*) ---------- */
+  --spacing: 0.25rem;
+  --spacing-nav: 4rem; /* 64px sticky nav */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 0.5rem; /* 8px  keycaps, small tiles */
+  --radius-md: 0.75rem; /* 12px cards */
+  --radius-lg: 1.5rem; /* 24px hero images */
+  --radius-pill: 999px; /* tags, cursor pill */
+
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04);
+  --shadow-pill: 0 2px 8px rgb(17 24 39 / 0.12);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-press: 160ms;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* ---------- 3. Responsive type scale (mobile <=1279px → desktop/laptop >=1280px) ---------- */
+:root {
+  --type-display: 1.875rem; /* 30 */
+  --type-h2: 1.375rem; /* 22 */
+  --type-h3: 1.125rem; /* 18 */
+  --type-h5: 0.9375rem; /* 15 */
+  --type-h6: 0.8125rem; /* 13 */
+  --type-body: 0.875rem; /* 14 */
+  --type-body-sm: 0.8125rem; /* 13 */
+  --type-tag: 0.75rem; /* 12 */
+  --type-caption: 0.6875rem; /* 11 */
+
+  --section-gap: 5rem; /* 80  */
+  --gutter: 1.25rem; /* 20  */
+}
+
+/* iPad / tablet breathing room (768px – 1279px): 60px side margins while keeping mobile layout */
+@media (width >= 48rem) {
+  :root {
+    --section-gap: 6rem; /* 96  */
+    --gutter: 3.75rem; /* 60  */
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --type-display: 2.5rem; /* 40 */
+    --type-h2: 1.75rem; /* 28 */
+    --type-h3: 1.375rem; /* 22 */
+    --type-h5: 1.0625rem; /* 17 */
+    --type-h6: 0.9375rem; /* 15 */
+    --type-body: 1rem; /* 16 */
+    --type-body-sm: 0.875rem; /* 14 */
+    --type-tag: 0.8125rem; /* 13 */
+    --type-caption: 0.75rem; /* 12 */
+
+    --section-gap: 7.5rem; /* 120 */
+    --gutter: 5rem; /* 80 */
+  }
+}
+
+/* ---------- Type roles (use these, not raw sizes) ---------- */
+@utility type-display {
+  font-family: var(--font-serif);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--type-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-heading);
+}
+@utility type-h5 {
+  font-family: var(--font-sans);
+  font-size: var(--type-h5);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+@utility type-h6 {
+  font-family: var(--font-sans);
+  font-size: var(--type-h6);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-body);
+  text-wrap: pretty;
+}
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-sm);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-body);
+  text-wrap: pretty;
+}
+@utility type-tag {
+  font-family: var(--font-sans);
+  font-size: var(--type-tag);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+/* ---------- Layout helpers ---------- */
+@utility container-content {
+  width: 100%;
+  max-width: calc(var(--container-content) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility container-wide {
+  width: 100%;
+  max-width: calc(var(--container-wide) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section-gap {
+  padding-block: calc(var(--section-gap) / 2);
+}
