@@ -115,7 +115,7 @@ export function SelectedWorkShowcase({
   const active = projects[activeIndex] ?? projects[0];
 
   return (
-    <div ref={trackRef} className="relative h-[440vh] lg:h-[480vh]">
+    <div ref={trackRef} className="relative h-[500vh] lg:h-[540vh]">
       <div className="sticky top-0 flex h-dvh w-full flex-col justify-center overflow-hidden py-6 md:py-0">
         {title && (
           <div className="container-content mb-5 md:mb-7 lg:mb-8">

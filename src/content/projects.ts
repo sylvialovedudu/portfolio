@@ -23,6 +23,17 @@ export const selectedProjects: SelectedProject[] = [
   },
   {
     index: 2,
+    slug: "ai-assistant-ui-kit",
+    href: "/ai-assistant-ui-kit",
+    title: "Designing & Building an Interactive AI Assistant UI Kit",
+    summary:
+      "Built an interactive showcase with 13 assistant-ui component tabs, a 3-tier Figma token pipeline, and sanitized treasury workflows.",
+    tags: ["AI Product", "UI Kit", "Design Tokens"],
+    cover: "/images/work/ai-assistant-ui-kit/hero.jpg",
+    coverAlt: "AI Assistant UI Kit collage showing the Assistant Demo with EUR/USD cashflow chart alongside floating Todo List and Sub Agent Task cards",
+  },
+  {
+    index: 3,
     slug: "ai-mission",
     href: "/ai-mission",
     title: "Streamlining Workflow Management for Treasury Operations",
@@ -33,7 +44,7 @@ export const selectedProjects: SelectedProject[] = [
     coverAlt: "DTMS AI Mission treasury workflow table displayed on a tablet",
   },
   {
-    index: 3,
+    index: 4,
     slug: "ai-slot",
     href: "/ai-slot",
     title: "Personalizing Casino Content with AI Recommendations",
@@ -44,7 +55,7 @@ export const selectedProjects: SelectedProject[] = [
     coverAlt: "AI-powered slot game recommendation interface across desktop and mobile",
   },
   {
-    index: 4,
+    index: 5,
     slug: "game",
     href: "/game",
     title: "Redesigning a Gaming Platform from 0 to 1",
@@ -55,7 +66,7 @@ export const selectedProjects: SelectedProject[] = [
     coverAlt: "Redesigned 2.0 gaming mobile app interface and components",
   },
   {
-    index: 5,
+    index: 6,
     slug: "muji",
     href: "/muji",
     title: "Rearchitecting the E-Commerce Experience for MUJI Passport",
@@ -66,7 +77,7 @@ export const selectedProjects: SelectedProject[] = [
     coverAlt: "MUJI Passport mobile app redesign screens showing personalized articles and inventory",
   },
   {
-    index: 6,
+    index: 7,
     slug: "filter-usability",
     href: "/filter-usability",
     title: "Optimizing E-Commerce Discovery Through Filter Usability Testing",
