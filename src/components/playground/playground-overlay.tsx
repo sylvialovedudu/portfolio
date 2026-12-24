@@ -163,7 +163,11 @@ export function PlaygroundOverlay({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: reduced ? 0 : 0.16, ease: MORPH_EASE }}
-                    className="absolute inset-0 flex items-center justify-center p-2 md:p-4"
+                    className={
+                      activeImage.fit === "cover"
+                        ? "absolute inset-0"
+                        : "absolute inset-0 flex items-center justify-center p-2 md:p-4"
+                    }
                   >
                     <Image
                       src={activeImage.src}
@@ -171,7 +175,9 @@ export function PlaygroundOverlay({
                       fill
                       sizes="(min-width: 840px) 780px, 95vw"
                       priority
-                      className="object-contain"
+                      className={
+                        activeImage.fit === "cover" ? "object-cover" : "object-contain"
+                      }
                     />
                   </motion.div>
                 </AnimatePresence>

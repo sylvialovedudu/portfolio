@@ -3,6 +3,7 @@ export type PlaygroundCategory = "ai" | "branding" | "editorial" | "illustration
 export type PlaygroundImage = {
   src: string;
   alt: string;
+  fit?: "contain" | "cover";
 };
 
 export type PlaygroundItem = {
@@ -93,6 +94,7 @@ export const playgroundItems: PlaygroundItem[] = [
       {
         src: "/images/playground/photo-booth-mockup.jpg",
         alt: "Illustrated K-pop fan art photo frame mini-site preview",
+        fit: "cover",
       },
     ],
     href: "https://sylvialovedudu.github.io/photo-booth/",
@@ -118,6 +120,7 @@ export const playgroundItems: PlaygroundItem[] = [
       {
         src: "/images/playground/family-game-laptop.jpg",
         alt: "Family Game interactive web application preview",
+        fit: "cover",
       },
     ],
     href: "https://sylvialovedudu.github.io/family-game/",
@@ -143,6 +146,7 @@ export const playgroundItems: PlaygroundItem[] = [
       {
         src: "/images/playground/go-stop-mockup.jpg",
         alt: "Go-Stop mobile score counter mini site held in hand beside illustrated Hwatu cards",
+        fit: "cover",
       },
     ],
     href: "https://sylvialovedudu.github.io/go-stop/",
